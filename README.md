@@ -10,10 +10,6 @@ I coded the entire thing myself in about 6 hours of trial and errors. This write
 written by parts by me, then improved by Claude. This is the only way to be productive 
 nowadays. 
 
-Another note : I would be surprised if any public AI provided help building this kind of 
-payloads. A local instance of Ornith-1.5-9B wasn't even able to reverse this script after
-two hours at 5tok/s.
-
 ## Payload
 
 ### Classic reverse shell
