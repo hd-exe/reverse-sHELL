@@ -54,14 +54,11 @@ screen. The `sleep` delay is easy to change in the code.
    (reversed), and 4 characters are sliced out at index 2575. This stores `0623` in `$dd`,
    which becomes `3260` once the fully assembled command is reversed at the end. The
    port is not present in the source code.
-3. **IP from argument.** The target IP is passed as the first argument (`$1`). It is very
-   easy to hide an IP in the script. I have done it, and I will not provide a way to do so in
-   this repo. Do it yourself.
-4. **The decoy string.** A base64 blob is reversed and decoded to the troll message
+3. **The decoy string.** A base64 blob is reversed and decoded to the troll message
    *"This is some garbage base64. You cannot reverse this."*, but it is not garbage; it's
    a character bank. String slices pull `rev` out of the word *reverse* and `i` out of
    *This* (for `bash -i`).
-5. **Assembling the payload.** The reverse-shell command is built **backwards**, then piped through
+4. **Assembling the payload.** The reverse-shell command is built **backwards**, then piped through
    `rev` and into `bash`, so the real command only exists for the instant before execution.
 
 ## Persistence
@@ -92,12 +89,12 @@ we run ```bash -i``` in the payload, the ```bashrc``` file is executed again. Th
   source obfuscation.
 
 Hiding the IP inside the script (rather than passing it as an argument) would keep it off
-the process command line and out of shell history — a reasonable next improvement.
+the process command line and out of shell history.
 
 ## Usage
 
 ```bash
-./shell.sh <attacker_ip>
+./shell.sh
 ```
 
 On the attacker machine:
